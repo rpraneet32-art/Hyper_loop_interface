@@ -3,113 +3,186 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Levitate Hyperloop | Pod Control Panel</title>
+    <title>Levitate Hyperloop | Neobrutalist Control</title>
     <style>
+        /* Neobrutalist Variables */
         :root {
-            --bg-color: #0f172a;
-            --panel-bg: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent-blue: #38bdf8;
-            --status-good: #22c55e;
-            --status-warn: #eab308;
-            --status-danger: #ef4444;
+            --bg-page: #ffd000; /* Aggressive Yellow */
+            --bg-panel: #ffffff;
+            --border-thick: 4px solid #000000;
+            --shadow-hard: 8px 8px 0px #000000;
+            --shadow-pressed: 2px 2px 0px #000000;
+            
+            /* Card Colors */
+            --c-speed: #ff90e8; /* Pink */
+            --c-pressure: #90f4ff; /* Cyan */
+            --c-temp: #bbf7d0; /* Mint */
+            --c-danger: #ff5555; /* Harsh Red */
+            --c-good: #50fa7b; /* Bright Green */
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
+            /* Using system-ui for a chunky, standard font look */
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-page);
+            color: #000;
             margin: 0;
-            padding: 2rem;
+            padding: 3rem 2rem;
             display: flex;
             justify-content: center;
         }
 
         .dashboard {
-            background-color: var(--panel-bg);
-            border-radius: 12px;
-            padding: 2rem;
+            background-color: var(--bg-panel);
+            border: var(--border-thick);
+            box-shadow: 16px 16px 0px #000;
+            padding: 2.5rem;
             width: 100%;
-            max-width: 800px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            max-width: 850px;
         }
 
         .header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid #334155;
-            padding-bottom: 1rem;
-            margin-bottom: 2rem;
+            border-bottom: var(--border-thick);
+            padding-bottom: 1.5rem;
+            margin-bottom: 2.5rem;
         }
 
         .header h1 {
             margin: 0;
-            color: var(--accent-blue);
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            font-weight: 900;
+        }
+
+        #system-status {
+            font-weight: 900;
+            font-size: 1.2rem;
+            padding: 0.5rem 1rem;
+            border: 3px solid #000;
+            background-color: var(--c-good);
+            box-shadow: 4px 4px 0px #000;
+            text-transform: uppercase;
         }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1.5rem;
-            margin-bottom: 2rem;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
         }
 
         .card {
-            background: #273549;
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard);
             padding: 1.5rem;
-            border-radius: 8px;
             text-align: center;
-            transition: all 0.3s ease;
-            border: 1px solid #334155;
+            transition: background-color 0.2s ease;
         }
 
+        #card-speed { background-color: var(--c-speed); }
+        #card-pressure { background-color: var(--c-pressure); }
+        #card-temp { background-color: var(--c-temp); }
+
         .card h3 {
-            margin: 0 0 0.5rem 0;
-            color: var(--text-muted);
-            font-size: 1rem;
+            margin: 0 0 1rem 0;
+            font-size: 1.1rem;
+            font-weight: 900;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            border-bottom: 2px solid #000;
+            padding-bottom: 0.5rem;
         }
 
         .value {
-            font-size: 2.5rem;
-            font-weight: bold;
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
             margin-bottom: 0.5rem;
-            transition: color 0.3s ease;
+            letter-spacing: -2px;
+        }
+
+        .unit {
+            font-weight: bold;
+            text-transform: uppercase;
         }
 
         .controls {
             display: flex;
-            gap: 1rem;
-            background: #273549;
+            background: #f0f0f0;
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard);
             padding: 1.5rem;
-            border-radius: 8px;
             align-items: center;
             justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .controls h3 {
+            margin: 0 0 0.5rem 0;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .controls p {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
         }
 
         button {
-            background-color: var(--accent-blue);
+            background-color: #fff;
             color: #000;
-            border: none;
-            padding: 0.75rem 1.5rem;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 6px;
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard);
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: 900;
+            text-transform: uppercase;
             cursor: pointer;
-            transition: background 0.2s;
+            transition: all 0.1s ease;
         }
 
-        button:hover { background-color: #0284c7; color: #fff;}
-        button.danger { background-color: var(--status-danger); color: white;}
-        button.danger:hover { background-color: #b91c1c; }
-        
+        button:hover:not(:disabled) {
+            background-color: #e5e5e5;
+        }
+
+        /* The signature Neobrutalist "press" effect */
+        button:active:not(:disabled) {
+            transform: translate(6px, 6px);
+            box-shadow: var(--shadow-pressed);
+        }
+
+        button.danger {
+            background-color: var(--c-danger);
+            color: #fff;
+        }
+
         button:disabled {
-            background-color: #475569;
+            background-color: #ccc;
+            color: #666;
             cursor: not-allowed;
-            color: #94a3b8;
+            box-shadow: none;
+            transform: translate(8px, 8px); /* Looks permanently pressed */
+        }
+
+        /* Warning Animation */
+        @keyframes pulse-danger {
+            0% { background-color: var(--c-danger); }
+            50% { background-color: #fff; }
+            100% { background-color: var(--c-danger); }
+        }
+
+        .alert-state {
+            animation: pulse-danger 0.5s infinite;
+            color: #000 !important;
         }
 
     </style>
@@ -118,23 +191,23 @@
 
     <div class="dashboard">
         <div class="header">
-            <h1>Levitate Control Interface</h1>
-            <div id="system-status" style="color: var(--status-good); font-weight: bold;">System Nominal</div>
+            <h1>Levitate</h1>
+            <div id="system-status">System Nominal</div>
         </div>
 
         <div class="grid">
             <div class="card" id="card-speed">
-                <h3>Speed</h3>
+                <h3>Velocity</h3>
                 <div class="value" id="val-speed">0</div>
                 <div class="unit">km/h</div>
             </div>
             <div class="card" id="card-pressure">
-                <h3>Tube Pressure</h3>
+                <h3>Vacuum</h3>
                 <div class="value" id="val-pressure">101.3</div>
                 <div class="unit">kPa</div>
             </div>
             <div class="card" id="card-temp">
-                <h3>Pod Temperature</h3>
+                <h3>Pod Temp</h3>
                 <div class="value" id="val-temp">22.0</div>
                 <div class="unit">°C</div>
             </div>
@@ -142,25 +215,23 @@
 
         <div class="controls">
             <div>
-                <h3>Pod Controls</h3>
-                <p style="color: var(--text-muted); margin: 5px 0 0 0; font-size: 0.85rem;">Manage primary propulsion sequence.</p>
+                <h3>Pod Command</h3>
+                <p>Initialize main propulsion sequence.</p>
             </div>
-            <div style="display: flex; gap: 10px;">
-                <button id="btn-start" onclick="toggleSimulation()">Engage Pod</button>
+            <div class="btn-group">
+                <button id="btn-start" onclick="toggleSimulation()">Engage</button>
                 <button id="btn-stop" class="danger" onclick="emergencyStop()" disabled>E-STOP</button>
             </div>
         </div>
     </div>
 
     <script>
-        // State variables
         let isRunning = false;
         let simInterval;
         
-        // Base parameters
         let params = {
-            speed: { current: 0, target: 1000, step: 20 },
-            pressure: { current: 101.3, target: 0.1, step: 2 },
+            speed: { current: 0, target: 1000, step: 25 },
+            pressure: { current: 101.3, target: 0.1, step: 2.5 },
             temp: { current: 22.0, base: 22.0 }
         };
 
@@ -168,56 +239,44 @@
             speed: document.getElementById('val-speed'),
             pressure: document.getElementById('val-pressure'),
             temp: document.getElementById('val-temp'),
+            cardTemp: document.getElementById('card-temp'),
             status: document.getElementById('system-status'),
             btnStart: document.getElementById('btn-start'),
             btnStop: document.getElementById('btn-stop')
         };
 
         function updateUI() {
-            // Update Text
             DOM.speed.innerText = Math.round(params.speed.current);
             DOM.pressure.innerText = params.pressure.current.toFixed(2);
             DOM.temp.innerText = params.temp.current.toFixed(1);
 
-            // Edge-case handling & visual feedback based on thresholds
-            // Temperature Check
+            // Neobrutalist Edge-case handling
             if (params.temp.current > 85) {
-                DOM.temp.style.color = 'var(--status-danger)';
-                DOM.status.innerText = 'WARNING: Overheating';
-                DOM.status.style.color = 'var(--status-danger)';
-            } else if (params.temp.current > 60) {
-                DOM.temp.style.color = 'var(--status-warn)';
+                DOM.cardTemp.classList.add('alert-state');
+                DOM.status.innerText = 'CRITICAL TEMP';
+                DOM.status.style.backgroundColor = 'var(--c-danger)';
+                DOM.status.style.color = '#fff';
             } else {
-                DOM.temp.style.color = 'var(--text-main)';
-            }
-
-            // Speed Color Feedback
-            if (params.speed.current > 800) {
-                DOM.speed.style.color = 'var(--accent-blue)';
-            } else {
-                DOM.speed.style.color = 'var(--text-main)';
+                DOM.cardTemp.classList.remove('alert-state');
             }
         }
 
         function simulateFluctuations() {
-            // Fluctuate Speed (gradually increase to target, then add random noise)
             if (params.speed.current < params.speed.target) {
                 params.speed.current += params.speed.step + (Math.random() * 10 - 5);
             } else {
-                params.speed.current = params.speed.target + (Math.random() * 30 - 15);
+                params.speed.current = params.speed.target + (Math.random() * 40 - 20);
             }
 
-            // Fluctuate Pressure (pump down, then minor noise)
             if (params.pressure.current > params.pressure.target) {
                 params.pressure.current -= params.pressure.step;
                 if (params.pressure.current < params.pressure.target) params.pressure.current = params.pressure.target;
             } else {
-                params.pressure.current = params.pressure.target + (Math.random() * 0.05);
+                params.pressure.current = params.pressure.target + (Math.random() * 0.08);
             }
 
-            // Fluctuate Temperature (rises with speed)
             let heatGeneration = (params.speed.current / 1000) * 50; 
-            params.temp.current = params.temp.base + heatGeneration + (Math.random() * 5 - 2.5);
+            params.temp.current = params.temp.base + heatGeneration + (Math.random() * 6 - 3);
 
             updateUI();
         }
@@ -225,12 +284,13 @@
         function toggleSimulation() {
             if (!isRunning) {
                 isRunning = true;
-                DOM.btnStart.innerText = "Coasting...";
+                DOM.btnStart.innerText = "COASTING";
                 DOM.btnStart.disabled = true;
                 DOM.btnStop.disabled = false;
-                DOM.status.innerText = "System Active";
-                DOM.status.style.color = "var(--status-good)";
-                simInterval = setInterval(simulateFluctuations, 500); // Update every 500ms
+                DOM.status.innerText = "ACTIVE";
+                DOM.status.style.backgroundColor = 'var(--c-good)';
+                DOM.status.style.color = '#000';
+                simInterval = setInterval(simulateFluctuations, 400); 
             }
         }
 
@@ -238,24 +298,25 @@
             clearInterval(simInterval);
             isRunning = false;
             
-            // Rapid deceleration simulation
             let brakeInterval = setInterval(() => {
-                params.speed.current -= 50;
-                params.temp.current -= 2; // Cool down
+                params.speed.current -= 60;
+                params.temp.current -= 3; 
                 
                 if (params.speed.current <= 0) {
                     params.speed.current = 0;
                     clearInterval(brakeInterval);
-                    DOM.status.innerText = "Pod Stopped Safely";
-                    DOM.btnStart.innerText = "Engage Pod";
+                    DOM.status.innerText = "HALTED";
+                    DOM.btnStart.innerText = "ENGAGE";
                     DOM.btnStart.disabled = false;
                     DOM.btnStop.disabled = true;
+                    DOM.status.style.backgroundColor = '#ccc'; // Greyed out
                 }
                 updateUI();
             }, 100);
 
-            DOM.status.innerText = "E-STOP ACTIVATED";
-            DOM.status.style.color = "var(--status-danger)";
+            DOM.status.innerText = "EMERGENCY STOP";
+            DOM.status.style.backgroundColor = 'var(--c-danger)';
+            DOM.status.style.color = '#fff';
         }
     </script>
 </body>
